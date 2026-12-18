@@ -1,5 +1,5 @@
 from flask import Flask, request, send_file, jsonify
-import tempfile, subprocess, os, threading, shutil
+import tempfile, subprocess, os, threading, shutil, uuid, time, json
 app=Flask(__name__)
 app.config['MAX_CONTENT_LENGTH']=1100*1024*1024
 lock=threading.Lock()
@@ -9,6 +9,7 @@ def home(): return send_file('index.html')
 def health(): return 'ok'
 @app.post('/render')
 def render():
+ app.logger.warning('Render request received')
  if not lock.acquire(False): return jsonify(error='Máy chủ đang bận, thử lại sau.'),429
  d=tempfile.mkdtemp()
  try:
@@ -36,6 +37,7 @@ def render():
   args+=['-vf',vf,'-t',str(duration),'-r',str(fps),'-c:v','libx264','-preset','ultrafast','-threads','2','-crf','25','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',out]
   args[1:1]=['-filter_threads','1','-filter_complex_threads','1']
   p=subprocess.run(args,capture_output=True,timeout=540)
+  app.logger.warning('FFmpeg finished: %s',p.returncode)
   if p.returncode:
    app.logger.error('FFmpeg: %s',p.stderr.decode(errors='replace')[-1800:])
    raise ValueError('FFmpeg: '+p.stderr.decode(errors='replace')[-450:])
@@ -49,3 +51,15 @@ def render():
 
 @app.errorhandler(413)
 def too_large(e): return jsonify(error='Video và nhạc vượt giới hạn 1 GB.'),413
+
+@app.get('/selftest')
+def selftest():
+ if not lock.acquire(False): return jsonify(error='busy'),429
+ try:
+  with tempfile.TemporaryDirectory() as d:
+   out=os.path.join(d,'test.mp4')
+   p=subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=blue:s=320x240:r=24','-f','lavfi','-i','sine=frequency=440','-t','1','-c:v','libx264','-threads','1','-pix_fmt','yuv420p','-c:a','aac',out],capture_output=True,timeout=20)
+   if p.returncode: return jsonify(error=p.stderr.decode(errors='replace')),500
+   q=subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name','-of','json',out],capture_output=True,text=True,timeout=10)
+   return jsonify(bytes=os.path.getsize(out),streams=json.loads(q.stdout))
+ finally: lock.release()
