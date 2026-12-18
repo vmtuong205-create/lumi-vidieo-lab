@@ -1,5 +1,5 @@
 from flask import Flask, request, send_file, jsonify
-import tempfile, subprocess, os, threading, shutil, json, math
+import re, time, tempfile, subprocess, os, threading, shutil, json, math
 from werkzeug.exceptions import RequestEntityTooLarge
 
 app = Flask(__name__)
@@ -22,13 +22,13 @@ def home():
 
 @app.get("/healthz")
 def health():
-    return "ok", 200, {"X-Lumi-Version": "25", "Cache-Control": "no-store"}
+    return "ok", 200, {"X-Lumi-Version": "26", "Cache-Control": "no-store"}
 
 
 @app.get("/ready")
 def ready():
     return (
-        jsonify(available=not lock.locked(), version=25),
+        jsonify(available=not lock.locked(), version=26),
         200,
         {"Cache-Control": "no-store"},
     )
@@ -68,9 +68,55 @@ def minimum(items):
     return f"min({minimum(items[:mid])},{minimum(items[mid:])})"
 
 
+jobs = {}
+jobs_lock = threading.Lock()
+
+
+@app.get("/progress/<token>")
+def progress(token):
+    with jobs_lock:
+        job = jobs.get(token)
+        if not job:
+            return jsonify(phase="waiting"), 200, {"Cache-Control": "no-store"}
+        path = job["path"]
+        elapsed = time.monotonic() - job["started"]
+        duration = job["duration"]
+    seconds = 0
+    try:
+        with open(path, "rb") as f:
+            f.seek(max(0, os.fstat(f.fileno()).st_size - 4096))
+            values = re.findall(rb"out_time_us=(\d+)", f.read())
+            if values:
+                seconds = min(duration, int(values[-1]) / 1e6)
+    except FileNotFoundError:
+        pass
+    return (
+        jsonify(
+            phase="encoding",
+            seconds=round(seconds, 2),
+            duration=duration,
+            elapsed=round(elapsed, 1),
+        ),
+        200,
+        {"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/cancel/<token>")
+def cancel(token):
+    with jobs_lock:
+        job = jobs.get(token)
+        if job:
+            job["cancelled"] = True
+            if job.get("process"):
+                job["process"].terminate()
+    return jsonify(cancelled=bool(job))
+
+
 @app.post("/render")
 def render():
     app.logger.warning("Render request received")
+    token = None
     acquired = False
     d = None
     try:
@@ -104,9 +150,14 @@ def render():
         if (a, b) not in [(9, 16), (16, 9), (1, 1), (4, 5), (4, 3)]:
             raise ValueError("Tỷ lệ không hợp lệ")
         res = int(num("resolution", 720, 480, 1080))
+        fast = request.form.get("fast") == "1"
+        if fast:
+            res = 480
         w = round(res * a / min(a, b) / 2) * 2
         h = round(res * b / min(a, b) / 2) * 2
         fps = int(num("fps", 30, 24, 30))
+        if fast:
+            fps = 24
         br = num("brightness", 0, -60, 60) / 100
         co = 1 + num("contrast", 0, -50, 80) / 100
         sat = 1 + num("sat", 0, -100, 100) / 100
@@ -115,6 +166,9 @@ def render():
         co = 1 + (co - 1) * k
         sat = 1 + (sat - 1) * k
         vf = f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop={w}:{h},setsar=1"
+        if fast:
+            # Center-crop before scaling to avoid resampling unused pixels.
+            vf = f"fps={fps},crop='min(iw,ih*{w}/{h})':'min(ih,iw*{h}/{w})',scale={w}:{h}:flags=fast_bilinear,setsar=1,format=yuv420p"
         fx = request.form.get("effect", "none")
         tr = request.form.get("transition", "none")
         dt = min(full / 2, num("trTime", 500, 100, 1500) / 1000)
@@ -192,7 +246,9 @@ def render():
             vf += f",eq=brightness='{light}':contrast={co}:saturation='max(0,{color})':eval=frame"
         for _, _, item, gate in scenes:
             tint_shift = clip(item.get("heat", 0), -30, 30) * k / 160
-            if tint_shift:
+            if fast and tint_shift:
+                vf += f",lutyuv=u='val-({tint_shift*78})':v='val+({tint_shift*78})':enable='{gate}'"
+            elif tint_shift:
                 vf += f",colorbalance=rm={tint_shift}:bm={-tint_shift}:enable='{gate}'"
 
         warm = num("warm", 0, -60, 60) * k * 0.8
@@ -201,7 +257,9 @@ def render():
         hi = num("lights", 0, -100, 100) * k
         fade = num("fadeFilm", 0, 0, 60) * k / 100
         gain = json.loads(request.form.get("gain", "[1,1,1]"))
-        if any([warm, tint, lo, hi, fade]) or gain != [1, 1, 1]:
+        if fast and gain == [1, 1, 1] and any([warm, tint, lo, hi, fade]):
+            vf += f",lutyuv=y='(val+({lo})*(1-val/255)^2+({hi})*(val/255)^2)*{1-fade}+{128*fade}':u='(val-128)*{1-fade}+128+({-.59*warm+.43*tint})':v='(val-128)*{1-fade}+128+({.51*warm+.55*tint})'"
+        elif any([warm, tint, lo, hi, fade]) or gain != [1, 1, 1]:
             channels = []
             for j, offset in enumerate([warm + tint / 2, -tint, -warm + tint / 2]):
                 g = 1 + (max(0.65, min(1.5, float(gain[j]))) - 1) * k
@@ -377,7 +435,33 @@ def render():
             out,
         ]
         args[1:1] = ["-filter_threads", "1", "-filter_complex_threads", "1"]
-        p = subprocess.run(args, capture_output=True, timeout=540)
+        candidate = request.form.get("job", "")
+        if re.fullmatch("[a-f0-9]{32}", candidate):
+            token = candidate
+            path = os.path.join(d, "progress")
+            args[1:1] = ["-progress", path, "-nostats", "-stats_period", "1"]
+            job = dict(
+                path=path, started=time.monotonic(), duration=duration, cancelled=False
+            )
+            with jobs_lock:
+                jobs[token] = job
+        with subprocess.Popen(
+            args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+        ) as process:
+            if token:
+                with jobs_lock:
+                    job["process"] = process
+                    if job["cancelled"]:
+                        process.terminate()
+            try:
+                _, stderr = process.communicate(timeout=540)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.communicate()
+                raise
+            p = subprocess.CompletedProcess(args, process.returncode, stderr=stderr)
+        if token and job["cancelled"]:
+            return jsonify(error="Đã dừng xuất."), 409
         app.logger.warning("FFmpeg finished: %s", p.returncode)
         if p.returncode:
             app.logger.error("FFmpeg: %s", p.stderr.decode(errors="replace")[-1800:])
@@ -414,6 +498,9 @@ def render():
     except Exception as e:
         return jsonify(error=str(e)), 400
     finally:
+        if token:
+            with jobs_lock:
+                jobs.pop(token, None)
         # Render runs on Linux. send_file holds an open descriptor until streaming ends.
         if d:
             shutil.rmtree(d, ignore_errors=True)
