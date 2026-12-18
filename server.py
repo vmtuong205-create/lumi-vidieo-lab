@@ -33,11 +33,18 @@ def render():
    else: args+=['-map','1:a:0']
   else: args+=['-map','0:a:0?']
   args+=['-vf',vf,'-t',str(duration),'-r',str(fps),'-c:v','libx264','-preset','ultrafast','-threads','2','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',out]
+  args[1:1]=['-filter_threads','1','-filter_complex_threads','1']
   p=subprocess.run(args,capture_output=True,timeout=540)
-  if p.returncode: raise ValueError('FFmpeg không xử lý được video hoặc nguồn âm thanh.')
+  if p.returncode:
+   app.logger.error('FFmpeg: %s',p.stderr.decode(errors='replace')[-1800:])
+   raise ValueError('FFmpeg: '+p.stderr.decode(errors='replace')[-450:])
   response=send_file(out,mimetype='video/mp4',as_attachment=True,download_name='Lumi-video.mp4')
+  response.direct_passthrough=False
   response.call_on_close(lambda: shutil.rmtree(d,ignore_errors=True))
   return response
  except Exception as e:
   shutil.rmtree(d,ignore_errors=True); return jsonify(error=str(e)),400
  finally: lock.release()
+
+@app.errorhandler(413)
+def too_large(e): return jsonify(error='Video và nhạc vượt giới hạn 250 MB.'),413
