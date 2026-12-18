@@ -22,12 +22,16 @@ def home():
 
 @app.get("/healthz")
 def health():
-    return "ok"
+    return "ok", 200, {"X-Lumi-Version": "25", "Cache-Control": "no-store"}
 
 
 @app.get("/ready")
 def ready():
-    return jsonify(available=not lock.locked()), 200, {"Cache-Control": "no-store"}
+    return (
+        jsonify(available=not lock.locked(), version=25),
+        200,
+        {"Cache-Control": "no-store"},
+    )
 
 
 def clip(value, minimum, maximum):
