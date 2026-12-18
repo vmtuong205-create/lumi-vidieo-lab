@@ -19,8 +19,9 @@ def render():
   if (a,b) not in [(9,16),(16,9),(1,1),(4,5),(4,3)]: raise ValueError('Tỷ lệ không hợp lệ')
   res=int(num('resolution',720,480,1080)); w=round(res*a/min(a,b)/2)*2; h=round(res*b/min(a,b)/2)*2
   fps=int(num('fps',30,24,30)); br=num('brightness',0,-60,60)/100; co=1+num('contrast',0,-50,80)/100; sat=1+num('sat',0,-100,100)/100
-  vf=f'scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,eq=brightness={br}:contrast={co}:saturation={sat}'
-  mode=request.form.get('audioMode','original'); args=['ffmpeg','-nostdin','-y','-ss',str(start),'-i',src]
+  vf=f'fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop={w}:{h},setsar=1'
+  if br!=0 or co!=1 or sat!=1: vf+=f',eq=brightness={br}:contrast={co}:saturation={sat}'
+  mode=request.form.get('audioMode','original'); args=['ffmpeg','-nostdin','-loglevel','error','-y','-threads','2','-ss',str(start),'-i',src]
   if mode in ('reference','music','mix'):
    other=os.path.join(d,'audio'); request.files['audio'].save(other); args+=['-stream_loop','-1','-i',other]
   out=os.path.join(d,'out.mp4')
@@ -32,7 +33,7 @@ def render():
    if probe.stdout.strip(): args+=['-filter_complex','[0:a][1:a]amix=inputs=2:duration=first[a]','-map','[a]']
    else: args+=['-map','1:a:0']
   else: args+=['-map','0:a:0?']
-  args+=['-vf',vf,'-t',str(duration),'-r',str(fps),'-c:v','libx264','-preset','ultrafast','-threads','2','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',out]
+  args+=['-vf',vf,'-t',str(duration),'-r',str(fps),'-c:v','libx264','-preset','ultrafast','-threads','2','-crf','25','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',out]
   args[1:1]=['-filter_threads','1','-filter_complex_threads','1']
   p=subprocess.run(args,capture_output=True,timeout=540)
   if p.returncode:
