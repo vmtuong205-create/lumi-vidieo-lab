@@ -1,7 +1,7 @@
 from flask import Flask, request, send_file, jsonify
 import tempfile, subprocess, os, threading, shutil
 app=Flask(__name__)
-app.config['MAX_CONTENT_LENGTH']=250*1024*1024
+app.config['MAX_CONTENT_LENGTH']=1100*1024*1024
 lock=threading.Lock()
 @app.get('/')
 def home(): return send_file('index.html')
@@ -47,4 +47,4 @@ def render():
  finally: lock.release()
 
 @app.errorhandler(413)
-def too_large(e): return jsonify(error='Video và nhạc vượt giới hạn 250 MB.'),413
+def too_large(e): return jsonify(error='Video và nhạc vượt giới hạn 1 GB.'),413
