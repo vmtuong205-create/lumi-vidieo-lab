@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lumi Studio · V25</title>
+<title>Lumi Studio · V26</title>
 <style>
 :root{color-scheme:dark;--bg:#10121a;--panel:#181c28;--line:#303646;--fg:#f4f5fc;--muted:#a8afc3;--accent:#b7a3ff;--field:#111521;--selected:#3c315e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main.studio{width:100%;padding:0 16px 20px}header{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--line);padding:0 2px;gap:12px;position:sticky;top:0;background:var(--bg);z-index:10}.brand{display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.mark{display:grid;place-items:center;background:#7761d5;color:white;width:36px;height:36px;border-radius:10px;font-size:22px}.brand-lite{color:#b9b1d2;font-weight:450}.version{color:var(--muted);font-size:12px;letter-spacing:0;font-weight:500}.header-actions,.viewer-actions,.timeline-tools,.side-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.workspace{display:grid;grid-template-columns:minmax(190px,240px) minmax(260px,1fr) minmax(230px,300px);gap:10px;margin-top:10px;align-items:stretch}.media-panel,.viewer,.inspector,.timeline-dock,.diagnostics{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}.media-panel,.inspector{padding:12px;max-height:650px;overflow:auto}.viewer{padding:12px;display:flex;flex-direction:column;gap:10px}.viewer-head,.timeline-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-head h2,.timeline-title h2{margin:0}.subtle,.status,.fname{color:var(--muted)}.subtle,.status{font-size:13px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 6px}p{margin:5px 0 12px}.files{display:grid;grid-template-columns:1fr;gap:14px}.file{min-width:0}.file>label{font-weight:650;font-size:14px;display:block;margin-bottom:8px}.drop{height:112px;background:#14171c;border:1px dashed #454d69;border-radius:10px;display:grid;place-items:center;text-align:center;padding:12px;position:relative;overflow:hidden}.drop .placeholder{display:grid;justify-items:center;gap:4px;color:var(--muted)}.drop .placeholder strong{font-size:13px;color:var(--fg)}.drop video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090a0c;display:none}.drop.loaded video{display:block}.drop.loaded .placeholder{display:none}.drop.drag{border-color:var(--accent)}.plus{border:1px solid var(--line);width:40px;height:40px;display:grid;place-items:center;font-size:25px;border-radius:12px;color:var(--accent)}.fname{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:6px}.choose{width:100%;margin-top:8px;font-size:14px}button,select,input{font:inherit}button,.button{border:0;display:inline-flex;justify-content:center;align-items:center;border-radius:9px;font-weight:700;cursor:pointer;min-height:40px;padding:9px 12px;background:var(--accent);color:#171128;text-decoration:none}.secondary{background:#292e37;color:var(--fg);border:1px solid var(--line)}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #d6c6ff;outline-offset:2px}.field{display:grid;gap:7px;font-size:14px;margin:9px 0}.field select,.field input:not([type=range]){background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;width:100%}.check{display:flex;gap:8px;align-items:center;color:var(--muted);margin:10px 0}.check input{width:18px;height:18px;accent-color:var(--accent)}input[type=range]{accent-color:var(--accent);width:100%;min-height:28px;margin:0}.inputs{display:grid;grid-template-columns:1fr;gap:0 10px}.stage{background:#0a0b0d;min-height:270px;height:clamp(270px,36vw,385px);border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden}.stage canvas,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.empty{color:var(--muted);text-align:center;padding:20px}.empty .empty-icon{width:50px;height:42px;border:2px solid #50566b;border-radius:9px;display:grid;place-items:center;margin:0 auto 10px;font-size:23px;color:var(--accent)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.metric{padding:9px;background:var(--field);border:1px solid var(--line);border-radius:8px;min-width:0}.metric b{display:block;font-size:17px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.metric span{font-size:12px;color:var(--muted)}.viewer-actions button{min-height:36px;font-size:13px;flex:1 1 auto}.viewer-actions .button{min-height:36px;font-size:13px}.state-active{border-color:#9d86ff;background:var(--selected);color:#e3d9ff}.editor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}.tab,.side-tab{font-size:13px;min-height:36px;padding:8px;flex:1}.tab[aria-selected=true],.side-tab.active{background:var(--selected);border-color:#9d86ff;color:#e3d9ff}.inspector-pane h2{font-size:16px}.inspector-pane label{color:var(--fg)}.inspector-pane #sliders label,.slider-box>label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.inspector-pane #sliders label span,.slider-box>label span{float:right;color:var(--fg);font-variant-numeric:tabular-nums}.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.look-card{display:flex;flex-direction:column;gap:5px;min-height:60px;padding:6px;font-size:11px;line-height:1.2}.look-card span{display:block;width:100%;height:27px;border-radius:5px}.look-card.selected{background:#383057;border-color:#c4b2ff;color:#fff}.focus-panel{margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#131725}.progress{height:6px;background:#2d3448;border-radius:6px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--accent);transition:width .15s}.status{white-space:pre-wrap;font-size:13px;margin-top:4px;min-height:20px}.status.error{color:#ffad9f}.timeline-dock{margin-top:10px;padding:12px}.timeline-title{flex-wrap:wrap}.timeline-tools button{min-height:36px;padding:6px 10px;font-size:13px}.track-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--field);margin-top:10px}.track-lanes{min-width:430px;padding:8px}.lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;align-items:center;margin:4px 0}.lane-label{font-size:13px;font-weight:650;color:#a6b1c4}.lane-body{height:38px;background:#252b3d;border-radius:5px;position:relative;overflow:hidden}.lane-block{position:absolute;top:3px;bottom:3px;background:#8178d9;border-radius:4px;color:white;padding:5px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.audio-block{background:#3e8670}.effect-block{background:#8e64af}.ref-block{background:#3c939c}.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;z-index:5}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:0 4px}.edit-ruler{display:grid;grid-template-columns:auto minmax(70px,1fr) 78px;gap:10px;align-items:center;color:var(--muted);margin-top:8px}.edit-ruler output{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg)}.timeline-note{font-size:13px;color:var(--muted);margin:5px 0 0}.diagnostics{padding:12px;margin-top:10px}.diagnostics summary{cursor:pointer;color:var(--muted)}.diagnostics p{margin:10px 0 0}.small-actions{display:flex;gap:6px;flex-wrap:wrap}.small-actions button{flex:1;font-size:13px}.preview-caption{color:var(--muted);font-size:12px}
@@ -66,7 +66,7 @@ button,select{background:#303747!important;color:#fff!important;border-radius:7p
 .studio .stage{isolation:isolate}
 </style></head>
 <body><main class="studio">
-<header><div class="brand"><div class="mark">L</div><div>Lumi <span class="brand-lite">Studio</span></div><span class="version">V25</span></div><div class="header-actions"><button class="secondary" id="save">Lưu</button><button class="secondary" id="headerMatch">✦ Dựng với AI</button><button id="export" disabled>Xuất video ↓</button></div></header>
+<header><div class="brand"><div class="mark">L</div><div>Lumi <span class="brand-lite">Studio</span></div><span class="version">V26</span></div><div class="header-actions"><button class="secondary" id="save">Lưu</button><button class="secondary" id="headerMatch">✦ Dựng với AI</button><button id="export" disabled>Xuất video ↓</button></div></header>
 <details class="diagnostics" id="autoGuide"><summary>Kho phong cách và phân tích video bổ sung</summary><h2>Dựng video tự động theo mẫu</h2><p>1. Chọn video mẫu và video gốc. 2. Chọn thời lượng và chất lượng. 3. Nhấn Tự động dựng, xem trước rồi xuất.</p><p class="subtle">Phân tích hình ảnh cục bộ bằng thuật toán, không phải AI nhận diện ngữ nghĩa.</p><label class="field">Video bổ sung để phân tích hiệu ứng<input id="extraRef" type="file" accept="video/*"></label><video id="extraVideo" playsinline muted preload="auto" hidden></video><button id="extraScan" class="secondary">Phân tích và lưu phong cách</button><label class="field">Phong cách đã lưu<select id="styleLibrary"><option value="">Chọn phong cách</option></select></label><button id="applyStyle" class="secondary">Áp dụng phong cách</button><p id="autoReport" role="status"></p></details><div class="workspace">
 <aside class="media-panel"><div class="side-tabs"><button class="secondary side-tab active" data-library="media" aria-pressed="true">Video</button><button class="secondary side-tab" data-library="assets" aria-pressed="false">Tư liệu</button></div>
 <div data-library-pane="media"><h2>Video đầu vào</h2><div class="files">
@@ -86,7 +86,7 @@ button,select{background:#303747!important;color:#fff!important;border-radius:7p
 <label><input type="checkbox" id="followScenes" checked> Áp dụng màu, chuyển động và chuyển cảnh theo từng đoạn</label>
 <p>Chạm mốc mẫu để xem đoạn tương ứng. Chọn chuyển cảnh ở bên phải. Đổi hiệu ứng thủ công sẽ thay chuyển động AI. Các mốc không cắt bỏ video gốc.</p>
 <div id="sceneList"></div></section><div class="results"><div class="metric"><b id="dur">—</b><span>Thời lượng</span></div><div class="metric"><b id="cutMetric">—</b><span>Cảnh ước lượng</span></div><div class="metric"><b id="tone">—</b><span>Tông màu</span></div></div>
-<div class="viewer-actions"><button id="cancelExport" class="secondary" hidden>Dừng xuất</button><button id="test" class="secondary" disabled>Xuất thử 5s</button><button id="compare" class="secondary" disabled>Trước / sau</button><button id="play" class="secondary" disabled>Phát video</button><button id="showRendered" class="secondary" disabled>Thành phẩm</button><a id="download" class="button" hidden>Tải video</a></div>
+<div class="viewer-actions"><button id="cancelExport" class="secondary" hidden>Dừng xuất</button><button id="fastMP4" disabled>Xuất nhanh · Máy chủ 480p</button><button id="test" class="secondary" disabled>Xuất thử 5s</button><button id="compare" class="secondary" disabled>Trước / sau</button><button id="play" class="secondary" disabled>Phát video</button><button id="showRendered" class="secondary" disabled>Thành phẩm</button><a id="download" class="button" hidden>Tải video</a></div>
 <div class="progress" id="exportProgress" hidden><div id="progressBar"></div></div><div id="status" class="status" role="status" aria-live="polite">Chọn video gốc để bắt đầu.</div>
 </section>
 <aside class="inspector"><div class="editor-tabs" role="tablist" aria-label="Công cụ chỉnh sửa"><button class="tab secondary" data-tab="project" role="tab" aria-selected="true">Thiết lập</button><button class="tab secondary" data-tab="cut" role="tab" aria-selected="false">Cắt &amp; khung</button><button class="tab secondary" data-tab="fx" role="tab" aria-selected="false">Hiệu ứng</button><button class="tab secondary" data-tab="color" role="tab" aria-selected="false">Màu &amp; nét</button><button class="tab secondary" data-tab="audio" role="tab" aria-selected="false">Âm thanh</button><button class="tab secondary" data-tab="analysis" role="tab" aria-selected="false">Phân tích mẫu</button></div>
@@ -494,7 +494,7 @@ for (const ev of ["input", "change", "click", "seeked", "loadeddata", "pause"])
 function loop(now = 0) {
   if (
     !busy &&
-    (!recording || exportMode.value !== "server") &&
+    (!recording || exportMode.value === "local") &&
     (dirty || !v.paused || recording) &&
     now - lastDraw >= 1000 / (recording ? Math.min(30, n("fps")) : 15)
   ) {
@@ -959,6 +959,7 @@ function refresh() {
     refReady = r.readyState >= 2;
   for (const id of [
     "export",
+    "fastMP4",
     "test",
     "compare",
     "play",
@@ -1808,7 +1809,12 @@ async function serverExport(test) {
   data.append("py", point[1]);
   data.append("cuts", JSON.stringify(window.lumiStyle?.cuts || []));
   data.append("gain", JSON.stringify(matchGain));
-  if (test) data.set("resolution", "480");
+  const fast=exportMode.value==="fast";
+  if (test||fast) data.set("resolution","480");
+  if(fast){data.set("fps","24");data.set("quality","4000000");data.set("fast","1")}
+  const job=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+  data.set("job",job);
+
   exporting = true;
   recording = true;
   refresh();
@@ -1816,16 +1822,34 @@ async function serverExport(test) {
   r.pause();
   $("musicPlayer").pause();
   $("result").pause();
+  $("progressBar").style.width="0%";
   $("exportProgress").hidden = false;
   $("cancelExport").hidden = false;
-  const endpoint =
-    location.hostname === "lumi-video-lab.onrender.com"
-      ? "https://lumi-video-lab-ffmpeg.onrender.com"
-      : "";
+  const primary="https://lumi-video-lab-ffmpeg.onrender.com",secondary="https://lumi-studio-fast-mp4.onrender.com";
+  const pool=location.hostname==="lumi-video-lab.onrender.com"? (fast?[secondary,primary]:[primary,secondary]):[""];
+  let endpoint=null,pollTimer,encoding=false,tracking=false;
+  const stopPoll=()=>{encoding=false;clearTimeout(pollTimer)};
+  async function progress(){
+    if(!encoding||signal.aborted)return;
+    try{
+      const res=await fetch(endpoint+"/progress/"+job,{signal,cache:"no-store"});
+      const state=await res.json();
+      if(!encoding||signal.aborted)return;
+      if(state.phase==="encoding"){
+        const percent=Math.min(99,Math.floor(100*state.seconds/state.duration));
+        const remaining=state.seconds>1?Math.ceil(state.elapsed*(state.duration/state.seconds-1)):0;
+        $("progressBar").style.width=percent+"%";
+        status.textContent="Mã hóa MP4 · "+percent+"% · "+Math.round(state.seconds)+"/"+Math.round(state.duration)+" giây video"+(remaining>0?" · còn khoảng "+remaining+" giây":"");
+      }
+    }catch{}
+    if(encoding&&!signal.aborted)pollTimer=setTimeout(progress,2300);
+  }
   const controller = new AbortController(),
     signal = controller.signal;
   let current = null;
   stopExport = () => {
+    stopPoll();
+    if(tracking&&current&&current.readyState!==4)fetch(endpoint+"/cancel/"+job,{method:"POST",keepalive:true}).catch(()=>{});
     controller.abort();
     current?.abort();
   };
@@ -1855,10 +1879,20 @@ async function serverExport(test) {
         status.textContent = "Đang tải video · " + pct + "%";
       };
       xhr.upload.onload = () => {
+        encoding=true;
+        if(tracking)pollTimer=setTimeout(progress,1000);
         status.textContent = "Đang mã hóa và kiểm tra MP4…";
         $("progressBar").style.width = "0%";
       };
-      xhr.onload = () => resolve(xhr);
+      xhr.onprogress=e=>{
+        stopPoll();
+        if(e.lengthComputable){
+          const pct=Math.floor(100*e.loaded/e.total);
+          status.textContent="Đang nhận MP4 · "+pct+"%";
+          $("progressBar").style.width=pct+"%";
+        }
+      };
+      xhr.onload = () => {stopPoll();resolve(xhr)};
       xhr.onabort = () => reject(Error("Đã dừng xuất."));
       xhr.onerror = () =>
         reject(Error("Mất kết nối với máy chủ. Có thể chọn xuất trên thiết bị trong Thiết lập."));
@@ -1866,25 +1900,36 @@ async function serverExport(test) {
       xhr.send(data);
     });
   }
-  async function ready() {
-    for (let i = 0; i < 12; i++) {
-      if (signal.aborted) throw Error("Đã dừng xuất.");
-      status.textContent = i ? "Máy chủ bận · đang chờ lượt " + i + "/12" : "Đang kết nối máy chủ MP4…";
-      const ping = new AbortController(),
-        timer = setTimeout(() => ping.abort(), 8000);
-      signal.addEventListener("abort", () => ping.abort(), { once: true });
-      try {
-        const res = await fetch(endpoint + "/ready", { signal: ping.signal, cache: "no-store" });
-        if (!res.ok || (await res.json()).available) return;
-      } catch {
-        if (signal.aborted) throw Error("Đã dừng xuất.");
+  async function checkHost(host,delay){
+    if(delay)await wait(delay);
+    if(signal.aborted)throw Error();
+    const ping=new AbortController(),timer=setTimeout(()=>ping.abort(),8000);
+    signal.addEventListener("abort",()=>ping.abort(),{once:true});
+    try{
+      const response=await fetch(host+"/ready",{signal:ping.signal,cache:"no-store"});
+      if(!response.ok)throw Error();
+      const state=await response.json();
+      if(!state.available||(fast&&!(state.version>=26)))throw Error();
+      return {host,tracking:state.version>=26}
+    }finally{clearTimeout(timer)}
+  }
+  async function ready(){
+    for(let i=0;i<10;i++){
+      if(signal.aborted)throw Error("Đã dừng xuất.");
+      status.textContent=i?"Đang chờ máy chủ trống · "+i+"/10":"Đang chọn máy chủ xuất MP4…";
+      try{
+        const preferred=pool[0];
+        let selected;
+        try{selected=await checkHost(preferred,0)}
+        catch{if(pool.length<2)throw Error();selected=await checkHost(pool[1],0)}
+        endpoint=selected.host;tracking=selected.tracking;
         return;
-      } finally {
-        clearTimeout(timer);
+      }catch{
+        if(signal.aborted)throw Error("Đã dừng xuất.");
+        await wait(2500)
       }
-      await wait(3000);
     }
-    throw Error("Máy chủ vẫn bận. Chưa tải video lên. Hãy thử lại sau.");
+    throw Error("Chưa có máy chủ trống. Chưa tải tệp lên. Có thể chọn Trên thiết bị.");
   }
   try {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -1893,6 +1938,7 @@ async function serverExport(test) {
       const xhr = await upload(),
         blob = xhr.response;
       if (xhr.status === 429 && !attempt) {
+        pool.reverse();
         await wait(2500);
         continue;
       }
@@ -1929,6 +1975,7 @@ async function serverExport(test) {
   } catch (e) {
     status.textContent = signal.aborted ? "Đã dừng xuất." : "Lỗi xuất: " + e.message;
   } finally {
+    stopPoll();
     if (signal.aborted) status.textContent = "Đã dừng xuất.";
     exporting = recording = false;
     stopExport = null;
@@ -1941,6 +1988,7 @@ const exportMode = document.createElement("select");
 exportMode.id = "exportMode";
 exportMode.innerHTML =
   '<option value="local">Xuất trên thiết bị (không tải lên)</option><option value="server">Xuất bằng máy chủ FFmpeg</option>';
+exportMode.add(new Option("MP4 nhanh · Máy chủ 480p / 24 fps","fast"));
 exportMode.value =
   /iPad|iPhone|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
@@ -1951,6 +1999,7 @@ const quick = document.createElement("select");
 quick.id = "quickExport";
 quick.setAttribute("aria-label", "Cách xuất video");
 quick.style.cssText = "width:100%;margin:6px 0;min-height:40px";
+quick.add(new Option("MP4 nhanh · Máy chủ 480p / 24 fps", "fast"));
 quick.add(new Option("MP4 · Máy chủ (tải tệp lên, tối đa 1080p)", "server"));
 quick.add(new Option("Trên thiết bị · MP4 hoặc WebM", "local"));
 quick.value = exportMode.value;
@@ -1963,8 +2012,9 @@ exportMode.onchange = () => {
   syncOutput();
 };
 function syncOutput() {
-  const server = exportMode.value === "server";
-  $("export").textContent = server ? "Xuất MP4 ↓" : "Xuất video ↓";
+  const server = exportMode.value !== "local", fast = exportMode.value === "fast";
+  $("export").textContent = fast ? "Xuất nhanh ↓" : server ? "Xuất MP4 ↓" : "Xuất video ↓";
+  speedTip.textContent=fast?"Ưu tiên tốc độ · 480p, 24 fps, màu gần đúng. Video được tải lên máy chủ.":server?"Giữ độ nét theo Thiết lập. Với video dài, chọn MP4 nhanh để giảm thời gian chờ.":"Ghi trên thiết bị, giữ tab mở.";
   for (const option of $("resolution").options) option.disabled = server && +option.value > 1080;
   for (const option of $("fps").options) option.disabled = server && +option.value > 30;
   if (server && n("resolution") > 1080) $("resolution").value = "1080";
@@ -1972,7 +2022,10 @@ function syncOutput() {
   size();
   dirty = true;
 }
-$("status").before(quick);
+const speedTip=document.createElement("div");
+speedTip.className="subtle";
+$("status").before(quick,speedTip);
+
 syncOutput();
 $("durationPreset").after(exportMode);
 exportMode.after(
@@ -2026,7 +2079,7 @@ function chooseExport(test) {
     status.textContent = "Điểm bắt đầu không hợp lệ.";
     return;
   }
-  if (exportMode.value === "server") return serverExport(test);
+  if (exportMode.value !== "local") return serverExport(test);
   if (!c.captureStream || !window.MediaRecorder) {
     status.textContent =
       "Thiết bị không hỗ trợ ghi. Hãy chọn máy chủ FFmpeg trong Thiết lập để xuất MP4.";
@@ -2034,6 +2087,10 @@ function chooseExport(test) {
   }
   return run(test);
 }
+$("fastMP4").onclick = () => {
+  if(busy||recording||exporting)return;
+  quick.value="fast";quick.onchange();chooseExport(false)
+};
 $("export").onclick = () => chooseExport(false);
 $("test").onclick = () => chooseExport(true);
 </script>
