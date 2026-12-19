@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lumi Studio · V26</title>
+<title>Lumi Studio · V27</title>
 <style>
 :root{color-scheme:dark;--bg:#10121a;--panel:#181c28;--line:#303646;--fg:#f4f5fc;--muted:#a8afc3;--accent:#b7a3ff;--field:#111521;--selected:#3c315e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main.studio{width:100%;padding:0 16px 20px}header{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--line);padding:0 2px;gap:12px;position:sticky;top:0;background:var(--bg);z-index:10}.brand{display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.mark{display:grid;place-items:center;background:#7761d5;color:white;width:36px;height:36px;border-radius:10px;font-size:22px}.brand-lite{color:#b9b1d2;font-weight:450}.version{color:var(--muted);font-size:12px;letter-spacing:0;font-weight:500}.header-actions,.viewer-actions,.timeline-tools,.side-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.workspace{display:grid;grid-template-columns:minmax(190px,240px) minmax(260px,1fr) minmax(230px,300px);gap:10px;margin-top:10px;align-items:stretch}.media-panel,.viewer,.inspector,.timeline-dock,.diagnostics{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}.media-panel,.inspector{padding:12px;max-height:650px;overflow:auto}.viewer{padding:12px;display:flex;flex-direction:column;gap:10px}.viewer-head,.timeline-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-head h2,.timeline-title h2{margin:0}.subtle,.status,.fname{color:var(--muted)}.subtle,.status{font-size:13px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 6px}p{margin:5px 0 12px}.files{display:grid;grid-template-columns:1fr;gap:14px}.file{min-width:0}.file>label{font-weight:650;font-size:14px;display:block;margin-bottom:8px}.drop{height:112px;background:#14171c;border:1px dashed #454d69;border-radius:10px;display:grid;place-items:center;text-align:center;padding:12px;position:relative;overflow:hidden}.drop .placeholder{display:grid;justify-items:center;gap:4px;color:var(--muted)}.drop .placeholder strong{font-size:13px;color:var(--fg)}.drop video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090a0c;display:none}.drop.loaded video{display:block}.drop.loaded .placeholder{display:none}.drop.drag{border-color:var(--accent)}.plus{border:1px solid var(--line);width:40px;height:40px;display:grid;place-items:center;font-size:25px;border-radius:12px;color:var(--accent)}.fname{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:6px}.choose{width:100%;margin-top:8px;font-size:14px}button,select,input{font:inherit}button,.button{border:0;display:inline-flex;justify-content:center;align-items:center;border-radius:9px;font-weight:700;cursor:pointer;min-height:40px;padding:9px 12px;background:var(--accent);color:#171128;text-decoration:none}.secondary{background:#292e37;color:var(--fg);border:1px solid var(--line)}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #d6c6ff;outline-offset:2px}.field{display:grid;gap:7px;font-size:14px;margin:9px 0}.field select,.field input:not([type=range]){background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;width:100%}.check{display:flex;gap:8px;align-items:center;color:var(--muted);margin:10px 0}.check input{width:18px;height:18px;accent-color:var(--accent)}input[type=range]{accent-color:var(--accent);width:100%;min-height:28px;margin:0}.inputs{display:grid;grid-template-columns:1fr;gap:0 10px}.stage{background:#0a0b0d;min-height:270px;height:clamp(270px,36vw,385px);border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden}.stage canvas,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.empty{color:var(--muted);text-align:center;padding:20px}.empty .empty-icon{width:50px;height:42px;border:2px solid #50566b;border-radius:9px;display:grid;place-items:center;margin:0 auto 10px;font-size:23px;color:var(--accent)}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.metric{padding:9px;background:var(--field);border:1px solid var(--line);border-radius:8px;min-width:0}.metric b{display:block;font-size:17px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.metric span{font-size:12px;color:var(--muted)}.viewer-actions button{min-height:36px;font-size:13px;flex:1 1 auto}.viewer-actions .button{min-height:36px;font-size:13px}.state-active{border-color:#9d86ff;background:var(--selected);color:#e3d9ff}.editor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}.tab,.side-tab{font-size:13px;min-height:36px;padding:8px;flex:1}.tab[aria-selected=true],.side-tab.active{background:var(--selected);border-color:#9d86ff;color:#e3d9ff}.inspector-pane h2{font-size:16px}.inspector-pane label{color:var(--fg)}.inspector-pane #sliders label,.slider-box>label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.inspector-pane #sliders label span,.slider-box>label span{float:right;color:var(--fg);font-variant-numeric:tabular-nums}.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.look-card{display:flex;flex-direction:column;gap:5px;min-height:60px;padding:6px;font-size:11px;line-height:1.2}.look-card span{display:block;width:100%;height:27px;border-radius:5px}.look-card.selected{background:#383057;border-color:#c4b2ff;color:#fff}.focus-panel{margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#131725}.progress{height:6px;background:#2d3448;border-radius:6px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--accent);transition:width .15s}.status{white-space:pre-wrap;font-size:13px;margin-top:4px;min-height:20px}.status.error{color:#ffad9f}.timeline-dock{margin-top:10px;padding:12px}.timeline-title{flex-wrap:wrap}.timeline-tools button{min-height:36px;padding:6px 10px;font-size:13px}.track-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--field);margin-top:10px}.track-lanes{min-width:430px;padding:8px}.lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;align-items:center;margin:4px 0}.lane-label{font-size:13px;font-weight:650;color:#a6b1c4}.lane-body{height:38px;background:#252b3d;border-radius:5px;position:relative;overflow:hidden}.lane-block{position:absolute;top:3px;bottom:3px;background:#8178d9;border-radius:4px;color:white;padding:5px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.audio-block{background:#3e8670}.effect-block{background:#8e64af}.ref-block{background:#3c939c}.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;z-index:5}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:0 4px}.edit-ruler{display:grid;grid-template-columns:auto minmax(70px,1fr) 78px;gap:10px;align-items:center;color:var(--muted);margin-top:8px}.edit-ruler output{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg)}.timeline-note{font-size:13px;color:var(--muted);margin:5px 0 0}.diagnostics{padding:12px;margin-top:10px}.diagnostics summary{cursor:pointer;color:var(--muted)}.diagnostics p{margin:10px 0 0}.small-actions{display:flex;gap:6px;flex-wrap:wrap}.small-actions button{flex:1;font-size:13px}.preview-caption{color:var(--muted);font-size:12px}
@@ -66,7 +66,7 @@ button,select{background:#303747!important;color:#fff!important;border-radius:7p
 .studio .stage{isolation:isolate}
 </style></head>
 <body><main class="studio">
-<header><div class="brand"><div class="mark">L</div><div>Lumi <span class="brand-lite">Studio</span></div><span class="version">V26</span></div><div class="header-actions"><button class="secondary" id="save">Lưu</button><button class="secondary" id="headerMatch">✦ Dựng với AI</button><button id="export" disabled>Xuất video ↓</button></div></header>
+<header><div class="brand"><div class="mark">L</div><div>Lumi <span class="brand-lite">Studio</span></div><span class="version">V27</span></div><div class="header-actions"><button class="secondary" id="save">Lưu</button><button class="secondary" id="headerMatch">✦ Dựng với AI</button><button id="export" disabled>Xuất video ↓</button></div></header>
 <details class="diagnostics" id="autoGuide"><summary>Kho phong cách và phân tích video bổ sung</summary><h2>Dựng video tự động theo mẫu</h2><p>1. Chọn video mẫu và video gốc. 2. Chọn thời lượng và chất lượng. 3. Nhấn Tự động dựng, xem trước rồi xuất.</p><p class="subtle">Phân tích hình ảnh cục bộ bằng thuật toán, không phải AI nhận diện ngữ nghĩa.</p><label class="field">Video bổ sung để phân tích hiệu ứng<input id="extraRef" type="file" accept="video/*"></label><video id="extraVideo" playsinline muted preload="auto" hidden></video><button id="extraScan" class="secondary">Phân tích và lưu phong cách</button><label class="field">Phong cách đã lưu<select id="styleLibrary"><option value="">Chọn phong cách</option></select></label><button id="applyStyle" class="secondary">Áp dụng phong cách</button><p id="autoReport" role="status"></p></details><div class="workspace">
 <aside class="media-panel"><div class="side-tabs"><button class="secondary side-tab active" data-library="media" aria-pressed="true">Video</button><button class="secondary side-tab" data-library="assets" aria-pressed="false">Tư liệu</button></div>
 <div data-library-pane="media"><h2>Video đầu vào</h2><div class="files">
@@ -470,6 +470,21 @@ function grade(w, h, ctx = c.getContext("2d"), scene = null) {
     sh = n("sharp") * 0.005 * k,
     raw = sh ? d.slice() : null;
   const offset = [wa + ti / 2, -ti, -wa + ti / 2];
+  // Unroll the common grading path. Keep the exact same channel math and clamping.
+  if (!sh) {
+    const gr=1+(matchGain[0]-1)*k, gg=1+(matchGain[1]-1)*k, gb=1+(matchGain[2]-1)*k;
+    const [ro, go, bo]=offset;
+    for(let i=0;i<d.length;i+=4){
+      const r=d[i],g=d[i+1],b=d[i+2];
+      const l=.2126*r+.7152*g+.0722*b,u=l/255;
+      const bias=128+br+hi*u*u+lo*(1-u)*(1-u);
+      d[i]=(((l+(r-l)*sa-128)*co+bias+ro)*(1-fade)+128*fade)*gr;
+      d[i+1]=(((l+(g-l)*sa-128)*co+bias+go)*(1-fade)+128*fade)*gg;
+      d[i+2]=(((l+(b-l)*sa-128)*co+bias+bo)*(1-fade)+128*fade)*gb;
+    }
+    ctx.putImageData(im,0,0);
+    return;
+  }
   for (let i = 0; i < d.length; i += 4) {
     const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2],
       u = l / 255,
@@ -498,7 +513,8 @@ function loop(now = 0) {
     (dirty || !v.paused || recording) &&
     now - lastDraw >= 1000 / (recording ? Math.min(30, n("fps")) : 15)
   ) {
-    lastDraw = now;
+    const frameMs=1000/(recording?Math.min(30,n("fps")):15);
+    lastDraw = now - (now-lastDraw)%frameMs;
     dirty = false;
     try {
       draw();
@@ -606,9 +622,10 @@ async function run(test) {
     }
     const mime = (
       mode === "silent"
-        ? ["video/mp4", "video/webm"]
+        ? ["video/mp4;codecs=avc1","video/mp4", "video/webm"]
         : [
-            "video/mp4;codecs=avc1.42001E,mp4a.40.2",
+            "video/mp4;codecs=avc1.42E01F,mp4a.40.2",
+            "video/mp4;codecs=avc1,mp4a.40.2",
             "video/mp4",
             "video/webm;codecs=vp8,opus",
             "video/webm",
@@ -632,7 +649,7 @@ async function run(test) {
     $("cancelExport").hidden = false;
     let chunks = [],
       peak = 0;
-    v.muted = false;
+    v.muted = mode==="silent";
     v.volume = 1;
     rec.ondataavailable = (e) => {
       if (e.data.size) chunks.push(e.data);
@@ -649,6 +666,7 @@ async function run(test) {
       stopExport = null;
       $("cancelExport").hidden = true;
       recording = false;
+      $("exportProgress").hidden=true;
       v.pause();
       r.pause();
       r.controls = true;
@@ -673,7 +691,7 @@ async function run(test) {
       $("result").muted = false;
       $("result").volume = 1;
       $("result").src = a.href;
-      $("result").hidden = false;
+      showResult();
       status.textContent = blob.size
         ? "Đã tạo file. " +
           ($("audio").checked
@@ -758,7 +776,7 @@ async function run(test) {
     r.controls = true;
     r.style.visibility = "";
     $("musicPlayer").pause();
-    status.textContent = "Lỗi xuất: " + e.message;
+    status.textContent = "Lỗi xuất: " + e.message + " Có thể chọn MP4 · Máy chủ để xuất lại.";
     refresh();
   }
 }
@@ -1839,7 +1857,9 @@ async function serverExport(test) {
         const percent=Math.min(99,Math.floor(100*state.seconds/state.duration));
         const remaining=state.seconds>1?Math.ceil(state.elapsed*(state.duration/state.seconds-1)):0;
         $("progressBar").style.width=percent+"%";
-        status.textContent="Mã hóa MP4 · "+percent+"% · "+Math.round(state.seconds)+"/"+Math.round(state.duration)+" giây video"+(remaining>0?" · còn khoảng "+remaining+" giây":"");
+        if(state.elapsed>20 && state.elapsed+remaining>540){
+          status.textContent="Mã hóa "+percent+"% · Có thể vượt giới hạn 9 phút. Nếu cần, dừng và chọn xuất trực tiếp trên thiết bị.";
+        }else status.textContent="Mã hóa MP4 · "+percent+"% · "+Math.round(state.seconds)+"/"+Math.round(state.duration)+" giây video"+(remaining>0?" · còn khoảng "+remaining+" giây":"");
       }
     }catch{}
     if(encoding&&!signal.aborted)pollTimer=setTimeout(progress,2300);
@@ -1918,10 +1938,15 @@ async function serverExport(test) {
       if(signal.aborted)throw Error("Đã dừng xuất.");
       status.textContent=i?"Đang chờ máy chủ trống · "+i+"/10":"Đang chọn máy chủ xuất MP4…";
       try{
-        const preferred=pool[0];
-        let selected;
-        try{selected=await checkHost(preferred,0)}
-        catch{if(pool.length<2)throw Error();selected=await checkHost(pool[1],0)}
+        // Do not wake a second server if the preferred one is already ready.
+        let picked=false;
+        const selected=await Promise.any(pool.map(async (host,i)=>{
+          if(i)await wait(1000);
+          if(picked||signal.aborted)throw Error();
+          const candidate=await checkHost(host,0);
+          picked=true;
+          return candidate;
+        }));
         endpoint=selected.host;tracking=selected.tracking;
         return;
       }catch{
@@ -1989,11 +2014,10 @@ exportMode.id = "exportMode";
 exportMode.innerHTML =
   '<option value="local">Xuất trên thiết bị (không tải lên)</option><option value="server">Xuất bằng máy chủ FFmpeg</option>';
 exportMode.add(new Option("MP4 nhanh · Máy chủ 480p / 24 fps","fast"));
-exportMode.value =
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-    ? "server"
-    : "local";
+const canRecordMP4 = Boolean(c.captureStream && window.MediaRecorder?.isTypeSupported?.("video/mp4") && (window.AudioContext || window.webkitAudioContext));
+const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+exportMode.value = canRecordMP4 || !appleMobile ? "local" : "server";
 exportMode.style.width = "100%";
 const quick = document.createElement("select");
 quick.id = "quickExport";
@@ -2001,7 +2025,7 @@ quick.setAttribute("aria-label", "Cách xuất video");
 quick.style.cssText = "width:100%;margin:6px 0;min-height:40px";
 quick.add(new Option("MP4 nhanh · Máy chủ 480p / 24 fps", "fast"));
 quick.add(new Option("MP4 · Máy chủ (tải tệp lên, tối đa 1080p)", "server"));
-quick.add(new Option("Trên thiết bị · MP4 hoặc WebM", "local"));
+quick.add(new Option(canRecordMP4 ? "MP4 trực tiếp · Không tải lên" : "Trên thiết bị · MP4 hoặc WebM", "local"));
 quick.value = exportMode.value;
 quick.onchange = () => {
   exportMode.value = quick.value;
@@ -2013,8 +2037,8 @@ exportMode.onchange = () => {
 };
 function syncOutput() {
   const server = exportMode.value !== "local", fast = exportMode.value === "fast";
-  $("export").textContent = fast ? "Xuất nhanh ↓" : server ? "Xuất MP4 ↓" : "Xuất video ↓";
-  speedTip.textContent=fast?"Ưu tiên tốc độ · 480p, 24 fps, màu gần đúng. Video được tải lên máy chủ.":server?"Giữ độ nét theo Thiết lập. Với video dài, chọn MP4 nhanh để giảm thời gian chờ.":"Ghi trên thiết bị, giữ tab mở.";
+  $("export").textContent = fast ? "Xuất nhanh ↓" : server ? "Xuất MP4 ↓" : canRecordMP4 ? "Xuất MP4 trực tiếp" : "Xuất video ↓";
+  speedTip.textContent=fast?"Ưu tiên tốc độ · 480p, 24 fps, màu gần đúng. Video được tải lên máy chủ.":server?"Giữ độ nét theo Thiết lập. Với video dài, chọn MP4 nhanh để giảm thời gian chờ.":"Xuất trực tiếp theo thời lượng đoạn đã chọn. Giữ tab mở và không khóa màn hình.";
   for (const option of $("resolution").options) option.disabled = server && +option.value > 1080;
   for (const option of $("fps").options) option.disabled = server && +option.value > 30;
   if (server && n("resolution") > 1080) $("resolution").value = "1080";
