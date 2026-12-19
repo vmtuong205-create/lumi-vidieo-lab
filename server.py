@@ -22,13 +22,13 @@ def home():
 
 @app.get("/healthz")
 def health():
-    return "ok", 200, {"X-Lumi-Version": "26", "Cache-Control": "no-store"}
+    return "ok", 200, {"X-Lumi-Version": "27", "Cache-Control": "no-store"}
 
 
 @app.get("/ready")
 def ready():
     return (
-        jsonify(available=not lock.locked(), version=26),
+        jsonify(available=not lock.locked(), version=27),
         200,
         {"Cache-Control": "no-store"},
     )
@@ -165,10 +165,8 @@ def render():
         br *= k
         co = 1 + (co - 1) * k
         sat = 1 + (sat - 1) * k
-        vf = f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=fast_bilinear,crop={w}:{h},setsar=1"
-        if fast:
-            # Center-crop before scaling to avoid resampling unused pixels.
-            vf = f"fps={fps},crop='min(iw,ih*{w}/{h})':'min(ih,iw*{h}/{w})',scale={w}:{h}:flags=fast_bilinear,setsar=1,format=yuv420p"
+        # Keep full-size exports in native YUV too. Only fast mode reduces dimensions and fps.
+        vf = f"fps={fps},crop='min(iw,ih*{w}/{h})':'min(ih,iw*{h}/{w})',scale={w}:{h}:flags=fast_bilinear,setsar=1,format=yuv420p"
         fx = request.form.get("effect", "none")
         tr = request.form.get("transition", "none")
         dt = min(full / 2, num("trTime", 500, 100, 1500) / 1000)
@@ -226,7 +224,7 @@ def render():
                 dy = (
                     f".045*sin(t*.8)*{active('float')}+.009*cos(t*19)*{active('shake')}"
                 )
-            vf += f",scale='ceil({w}*({zoom})/2)*2':-2:eval=frame,crop={w}:{h}:'(iw-ow)/2-ow*({dx})':'(ih-oh)/2-oh*({dy})'"
+            vf += f",scale='ceil({w}*({zoom})/2)*2':-2:flags=fast_bilinear:eval=frame,crop={w}:{h}:'(iw-ow)/2-ow*({dx})':'(ih-oh)/2-oh*({dy})'"
         if tr == "spin":
             vf += f",rotate='0.25*(1-{f.replace('T','t')})'"
         if fx == "sway":
@@ -246,10 +244,8 @@ def render():
             vf += f",eq=brightness='{light}':contrast={co}:saturation='max(0,{color})':eval=frame"
         for _, _, item, gate in scenes:
             tint_shift = clip(item.get("heat", 0), -30, 30) * k / 160
-            if fast and tint_shift:
+            if tint_shift:
                 vf += f",lutyuv=u='val-({tint_shift*78})':v='val+({tint_shift*78})':enable='{gate}'"
-            elif tint_shift:
-                vf += f",colorbalance=rm={tint_shift}:bm={-tint_shift}:enable='{gate}'"
 
         warm = num("warm", 0, -60, 60) * k * 0.8
         tint = num("tint", 0, -60, 60) * k * 0.7
@@ -257,7 +253,7 @@ def render():
         hi = num("lights", 0, -100, 100) * k
         fade = num("fadeFilm", 0, 0, 60) * k / 100
         gain = json.loads(request.form.get("gain", "[1,1,1]"))
-        if fast and gain == [1, 1, 1] and any([warm, tint, lo, hi, fade]):
+        if gain == [1, 1, 1] and any([warm, tint, lo, hi, fade]):
             vf += f",lutyuv=y='(val+({lo})*(1-val/255)^2+({hi})*(val/255)^2)*{1-fade}+{128*fade}':u='(val-128)*{1-fade}+128+({-.59*warm+.43*tint})':v='(val-128)*{1-fade}+128+({.51*warm+.55*tint})'"
         elif any([warm, tint, lo, hi, fade]) or gain != [1, 1, 1]:
             channels = []
